@@ -1,52 +1,56 @@
 const correctPin = 1234;
+const maxAttempts = 3;
+
+let pinTries = 0;
 
 const account = {
     accountName: "Dante",
-    balance: 1000,
-    transactions: [],
+    balance: Number(localStorage.getItem("balance")) || 1000,
+    transactions: JSON.parse(localStorage.getItem("transactions")) || [],
 
-    getBalance: function () {
-        updateBalance();
-    },
+    getBalance: function () { updateBalance(); },
 
-    deposit: function (amount) {
-        if (isNaN(amount) || amount <= 0) {
-            this.error();
-            return;
-        }
+    deposit: function(amount) {
+        if (isNaN(amount) || amount <= 0) { this.error(); return; }
         this.balance += amount;
-        this.transactions.push(`+ ${amount}`);
+        this.transactions.push({type: "Deposit", amount, date: new Date().toLocaleString()});
+        this.save();
         updateUI();
     },
 
-    withdraw: function (amount) {
-        if (isNaN(amount) || amount <= 0 || amount > this.balance) {
-            this.error();
-            return;
-        }
+    withdraw: function(amount) {
+        if (isNaN(amount) || amount <= 0 || amount > this.balance) { this.error(); return; }
         this.balance -= amount;
-        this.transactions.push(`- ${amount}`);
+        this.transactions.push({type: "Withdraw", amount, date: new Date().toLocaleString()});
+        this.save();
         updateUI();
     },
 
-    getAccountName: function () {
-        alert(this.accountName);
-    },
+    getAccountName: function() { alert(this.accountName); },
 
-    error: function () {
-        alert("Invalid input");
+    error: function() { alert("Invalid input"); },
+
+    save: function() {
+        localStorage.setItem("balance", this.balance);
+        localStorage.setItem("transactions", JSON.stringify(this.transactions));
     }
 };
 
 function login() {
     const pin = Number(document.getElementById("pin").value);
-
+    pinTries++;
     if (pin === correctPin) {
         document.getElementById("login").style.display = "none";
         document.getElementById("app").style.display = "block";
         updateUI();
     } else {
-        alert("Wrong PIN");
+        if (pinTries >= maxAttempts) {
+            alert("Max PIN attempts reached");
+            document.getElementById("pin").disabled = true;
+        } else {
+            alert("Wrong PIN");
+        }
+        document.getElementById("pinAttempts").innerText = `Attempts: ${pinTries}/${maxAttempts}`;
     }
 }
 
@@ -70,8 +74,8 @@ function updateBalance() {
 }
 
 function updateHistory() {
-    document.getElementById("history").innerHTML =
-        account.transactions.join("<br>");
+    const historyEl = document.getElementById("history");
+    historyEl.innerHTML = account.transactions.map(tx => `${tx.date} - ${tx.type}: ${tx.amount}`).join("<br>");
 }
 
 function updateUI() {
