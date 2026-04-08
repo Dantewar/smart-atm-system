@@ -1,6 +1,5 @@
 const correctPin = 1234;
 const maxAttempts = 3;
-
 let pinTries = 0;
 
 const account = {
@@ -8,12 +7,12 @@ const account = {
     balance: Number(localStorage.getItem("balance")) || 1000,
     transactions: JSON.parse(localStorage.getItem("transactions")) || [],
 
-    getBalance: function () { updateBalance(); },
+    getBalance: function() { updateBalance(); },
 
     deposit: function(amount) {
         if (isNaN(amount) || amount <= 0) { this.error(); return; }
         this.balance += amount;
-        this.transactions.push({type: "Deposit", amount, date: new Date().toLocaleString()});
+        this.transactions.push({ type: "Deposit", amount, date: new Date().toLocaleString() });
         this.save();
         updateUI();
     },
@@ -21,7 +20,7 @@ const account = {
     withdraw: function(amount) {
         if (isNaN(amount) || amount <= 0 || amount > this.balance) { this.error(); return; }
         this.balance -= amount;
-        this.transactions.push({type: "Withdraw", amount, date: new Date().toLocaleString()});
+        this.transactions.push({ type: "Withdraw", amount, date: new Date().toLocaleString() });
         this.save();
         updateUI();
     },
@@ -45,7 +44,7 @@ function login() {
         updateUI();
     } else {
         if (pinTries >= maxAttempts) {
-            alert("Max PIN attempts reached");
+            alert("Maximum PIN attempts reached");
             document.getElementById("pin").disabled = true;
         } else {
             alert("Wrong PIN");
@@ -74,8 +73,8 @@ function updateBalance() {
 }
 
 function updateHistory() {
-    const historyEl = document.getElementById("history");
-    historyEl.innerHTML = account.transactions.map(tx => `${tx.date} - ${tx.type}: ${tx.amount}`).join("<br>");
+    document.getElementById("history").innerHTML =
+        account.transactions.map(tx => `${tx.date} - ${tx.type}: ${tx.amount}`).join("<br>");
 }
 
 function updateUI() {
