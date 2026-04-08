@@ -8,9 +8,14 @@
 </head>
 <body>
 
-<div class="container">
-    <h1>Smart ATM</h1>
-    <p>Login required</p>
+<div class="container" id="login">
+    <h2>Enter PIN</h2>
+    <input type="password" id="pin">
+    <button onclick="login()">Login</button>
+</div>
+
+<div class="container" id="app" style="display:none;">
+    <h2>ATM Menu</h2>
 </div>
 
 <script src="script/app.js"></script>
