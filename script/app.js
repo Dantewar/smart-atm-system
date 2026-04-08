@@ -39,3 +39,13 @@ function login() {
         alert("Wrong PIN");
     }
 }
+
+function deposit() {
+    const amount = Number(prompt("Deposit amount"));
+    account.deposit(amount);
+}
+
+function withdraw() {
+    const amount = Number(prompt("Withdraw amount"));
+    account.withdraw(amount);
+}
