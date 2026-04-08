@@ -1,14 +1,83 @@
 body {
-    font-family: Arial, sans-serif;
-    background: #0f172a;
-    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #020617, #000);
+    color: #e2e8f0;
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
 }
+
+/* Card */
 .container {
-    background: #1e293b;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(0, 255, 200, 0.2);
+    backdrop-filter: blur(12px);
     padding: 30px;
+    border-radius: 16px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 255, 200, 0.1);
+}
+
+/* Titles */
+h2 {
+    margin-bottom: 15px;
+    color: #00ffc8;
+}
+
+/* Balance */
+.balance-box {
+    background: #020617;
+    padding: 15px;
     border-radius: 10px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(0,255,200,0.2);
+}
+
+#balance {
+    color: #00ffc8;
+    font-size: 28px;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #020617;
+    color: white;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background: linear-gradient(135deg, #00ffc8, #007cf0);
+    color: black;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00ffc8;
+}
+
+/* History */
+#history {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: left;
+    max-height: 120px;
+    overflow-y: auto;
+    padding: 10px;
+    border-radius: 8px;
+    background: #020617;
 }
