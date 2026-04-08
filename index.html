@@ -1,23 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Smart ATM</title>
-    <link rel="stylesheet" href="styles/reset.css">
-    <link rel="stylesheet" href="styles/style.css">
-</head>
-<body>
-
-<div class="container" id="login">
-    <h2>Enter PIN</h2>
-    <input type="password" id="pin">
-    <button onclick="login()">Login</button>
-</div>
-
 <div class="container" id="app" style="display:none;">
     <h2>ATM Menu</h2>
+    <button onclick="account.getBalance()">Balance</button>
+    <button onclick="deposit()">Deposit</button>
+    <button onclick="withdraw()">Withdraw</button>
+    <button onclick="account.getAccountName()">Account Name</button>
 </div>
-
-<script src="script/app.js"></script>
-</body>
-</html>
